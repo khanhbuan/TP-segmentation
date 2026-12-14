@@ -14,9 +14,19 @@ class Block(Module):
     def __init__(self, in_channels, out_channels):
         super().__init__()
         # store the convolution and RELU layers
-        self.conv1 = Conv2d(in_channels, out_channels, 3, padding=1)
+        self.conv1 = Conv2d(
+            in_channels=in_channels,
+            out_channels=out_channels, 
+            kernel_size=3,
+            padding=1
+        )
         self.relu = ReLU()
-        self.conv2 = Conv2d(out_channels, out_channels, 3, padding=1)
+        self.conv2 = Conv2d(
+            in_channels=out_channels, 
+            out_channels=out_channels,
+            kernel_size=3, 
+            padding=1
+        )
 
     def forward(self, x):
         # apply CONV => RELU => CONV block to the inputs and return it
@@ -106,20 +116,14 @@ class HourGlass(Module):
             # pass the inputs through the current encoder block, store
             # the outputs, and then apply maxpooling on the output
             x = block(x)
-            print(x.shape)
             x = self.pool(x)
-            print(x.shape)
-        print(f'after encoding: {x.shape}')
         # decoding
         for i, block in enumerate(self.dec_blocks):
             # pass the inputs through the upsampler blocks
             x = self.upconv[i](x)
-            print(x.shape)
             x = block(x)
-            print(x.shape)
 
         x = self.final_conv(x)
-        print(f'final: {x.shape}')
         # return the final decoder output
         return x
 

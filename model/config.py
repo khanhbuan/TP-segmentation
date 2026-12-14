@@ -13,9 +13,9 @@ MASKS_PATH = os.path.join(BASE_PATH, "masks")
 BASE_OUTPUT = "output"
 
 # define paths to output model, plot and testing image paths
-BEST_MODEL_PATH = os.path.join(BASE_OUTPUT, "best_model_unet_3_8_16_32.pth")
-PLOT_PATH = os.path.join(BASE_OUTPUT, "convergence_plot_unet_3_8_16_32.png")
-PLOT_PREDICT_PATH = os.path.join(BASE_OUTPUT, "predict_plot_unet_3_8_16_32.png")
+BEST_MODEL_PATH = os.path.join(BASE_OUTPUT, "best_model.pth")
+PLOT_PATH = os.path.join(BASE_OUTPUT, "convergence_plot.png")
+PLOT_PREDICT_PATH = os.path.join(BASE_OUTPUT, "predict_plot.png")
 TEST_PATH = os.path.join(BASE_OUTPUT, "test_data.csv")
 VAL_PATH = os.path.join(BASE_OUTPUT, "val_data.csv")
 TRAIN_PATH = os.path.join(BASE_OUTPUT, "training_data.csv")
