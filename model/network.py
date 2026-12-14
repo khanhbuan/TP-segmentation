@@ -191,11 +191,3 @@ class UNet(Module):
         x = self.final_conv(x)
         # return the final decoder output
         return x
-
-if __name__ == "__main__":
-    model = HourGlass()
-    model.to(config.DEVICE)
-    x = torch.zeros((3, 256, 256))
-    x = x.to(config.DEVICE)
-    y = model(x)
-    # print(y.shape)
